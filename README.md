@@ -1,15 +1,77 @@
-# How to Contribute
-### (Open Visual Studio Code, Select your folder, Open integrated terminal { Ctrl + J } )
-A. Clone this repo (USE THIS COMMAND FOR THE FIRST USE ONLY):  
-`git clone git@github.com:Amogh4Git/CampusConnect.git`
+# Campus Connect
 
-1. Make Your Branch  
-`git checkout -b <your-branch-name>`    
+College Digital Photo Library by **Team NexDevs** — browse cultural, technical, and sports event memories.
 
-2. Push your changes  
-`git add <Your-edited-files>`  
-`git commit -m "<Your-Message>"`  
-`git push origin <Your-branch-name>`  
+## GitHub Repository Structure
 
-3. Pull other's changes  
-`git pull origin main`
+```text
+.
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   ├── workflows/
+│   │   └── ci.yml
+│   └── PULL_REQUEST_TEMPLATE.md
+├── fonts/                  # Custom typography assets
+├── img/                    # Event photography (cultural, sports, technical) & logos
+├── index.html              # Home page
+├── gallery.html            # Events photo library
+├── about.html              # About page
+├── styles.css              # Global stylesheet
+├── script.js               # Interactive UI & gallery scripts
+├── requirements.txt        # Python/Flask backend dependencies
+├── .gitignore              # Git ignore rules (.DS_Store, .venv, .env, etc.)
+├── CONTRIBUTING.md         # Contribution guide
+├── LICENSE                 # MIT License
+└── README.md               # Project overview & structure
+```
+
+## Getting Started
+
+### Frontend (Static)
+Open `index.html` directly in your browser, or run a local server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+### Backend Dependencies (Optional / Planned)
+If setting up the Python/Flask environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## How to Contribute
+
+Open Visual Studio Code, select your folder, and open the integrated terminal (`Ctrl + J`):
+
+1. **Clone this repo** *(first use only)*:
+   ```bash
+   git clone https://github.com/sagnikgoswami39/finalsagnik.git
+   ```
+2. **Make your branch**:
+   ```bash
+   git checkout -b <your-branch-name>
+   ```
+3. **Push your changes**:
+   ```bash
+   git add <your-edited-files>
+   git commit -m "<your-message>"
+   git push origin <your-branch-name>
+   ```
+4. **Pull others' changes**:
+   ```bash
+   git pull origin main
+   ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for pull request guidelines.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
