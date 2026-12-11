@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events — Campus Connect by NexDevs</title>
-  <meta name="description" content="Browse all Campus Connect events in tile format, sorted by event type and time.">
+  <meta name="description" content="Browse all Campus Connect events in tile format, filtered by event type.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,8 +50,8 @@
         </div>
       </div>
 
-      <!-- Filter & Sort Bar: All/Cultural/Technical/Sports tabs aur Newest/Oldest sort -->
-      <div class="toolbar events-sort-bar" aria-label="Sort events">
+      <!-- Filter Bar: All/Cultural/Technical/Sports tabs -->
+      <div class="toolbar events-sort-bar" aria-label="Filter events">
         <div class="sort-group">
           <span class="sort-label">Event Type</span>
           <div class="chips" role="group" aria-label="Filter events by type">
@@ -61,48 +61,40 @@
             <button class="chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
           </div>
         </div>
-
-        <div class="sort-group sort-time-group">
-          <label class="sort-label" for="sortTime">Sort by Time</label>
-          <select id="sortTime" class="sort-select">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-          </select>
-        </div>
       </div>
 
-      <!-- Photo Grid: yahan 3 HTML sections mein photos manually add karte hain; JS inhe cards mein convert karke filter/sort karta hai -->
+      <!-- Photo Grid: yahan 3 HTML sections mein photos manually add karte hain; JS inhe cards mein convert karke filter karta hai -->
       <div class="gallery-grid" id="galleryGrid" aria-live="polite">
-        <!-- 1. Cultural Photos (optional attributes: data-title="Event Name" data-date="YYYY-MM-DD") -->
+        <!-- 1. Cultural Photos (optional attribute: data-title="Event Name") -->
         <div class="gallery-category" data-category="cultural">
-          <img src="./img/cultural/1U9A4358.JPG" alt="Cultural event photo 1" data-date="2026-09-17" loading="lazy">
-          <img src="./img/cultural/1U9A4400.JPG" alt="Cultural event photo 2" data-date="2026-09-17" loading="lazy">
-          <img src="./img/cultural/1U9A4639.JPG" alt="Cultural event photo 3" data-date="2026-09-18" loading="lazy">
-          <img src="./img/cultural/1U9A4725.JPG" alt="Cultural event photo 4" data-date="2026-09-18" loading="lazy">
-          <img src="./img/cultural/1U9A4737.JPG" alt="Cultural event photo 5" data-date="2026-09-18" loading="lazy">
-          <img src="./img/cultural/1U9A4745.JPG" alt="Cultural event photo 6" data-date="2026-09-18" loading="lazy">
-          <img src="./img/cultural/1U9A4751.JPG" alt="Cultural event photo 7" data-date="2026-09-18" loading="lazy">
+          <img src="./img/cultural/1U9A4358.JPG" alt="Cultural event photo 1" loading="lazy">
+          <img src="./img/cultural/1U9A4400.JPG" alt="Cultural event photo 2" loading="lazy">
+          <img src="./img/cultural/1U9A4639.JPG" alt="Cultural event photo 3" loading="lazy">
+          <img src="./img/cultural/1U9A4725.JPG" alt="Cultural event photo 4" loading="lazy">
+          <img src="./img/cultural/1U9A4737.JPG" alt="Cultural event photo 5" loading="lazy">
+          <img src="./img/cultural/1U9A4745.JPG" alt="Cultural event photo 6" loading="lazy">
+          <img src="./img/cultural/1U9A4751.JPG" alt="Cultural event photo 7" loading="lazy">
         </div>
 
         <!-- 2. Technical Photos -->
         <div class="gallery-category" data-category="technical">
-          <img src="./img/technical/1U9A1701.JPG" alt="Technical event photo 1" data-date="2026-12-08" loading="lazy">
-          <img src="./img/technical/1U9A1720.JPG" alt="Technical event photo 2" data-date="2026-12-08" loading="lazy">
-          <img src="./img/technical/1U9A1873.JPG" alt="Technical event photo 3" data-date="2026-12-08" loading="lazy">
-          <img src="./img/technical/1U9A2458.JPG" alt="Technical event photo 4" data-date="2026-12-09" loading="lazy">
-          <img src="./img/technical/1U9A2509.JPG" alt="Technical event photo 5" data-date="2026-12-09" loading="lazy">
+          <img src="./img/technical/1U9A1701.JPG" alt="Technical event photo 1" loading="lazy">
+          <img src="./img/technical/1U9A1720.JPG" alt="Technical event photo 2" loading="lazy">
+          <img src="./img/technical/1U9A1873.JPG" alt="Technical event photo 3" loading="lazy">
+          <img src="./img/technical/1U9A2458.JPG" alt="Technical event photo 4" loading="lazy">
+          <img src="./img/technical/1U9A2509.JPG" alt="Technical event photo 5" loading="lazy">
         </div>
 
         <!-- 3. Sports Photos -->
         <div class="gallery-category" data-category="sports">
-          <img src="./img/sports/IMG_5450.JPG" alt="Sports event photo 1" data-date="2023-08-05" loading="lazy">
-          <img src="./img/sports/1U9A8274.JPG" alt="Sports event photo 2" data-date="2026-09-27" loading="lazy">
-          <img src="./img/sports/1U9A8312.JPG" alt="Sports event photo 3" data-date="2026-09-27" loading="lazy">
-          <img src="./img/sports/1U9A9073.JPG" alt="Sports event photo 4" data-date="2026-09-28" loading="lazy">
-          <img src="./img/sports/1U9A9131.JPG" alt="Sports event photo 5" data-date="2026-09-28" loading="lazy">
-          <img src="./img/sports/1U9A0666.JPG" alt="Sports event photo 6" data-date="2026-11-23" loading="lazy">
-          <img src="./img/sports/1U9A0713.JPG" alt="Sports event photo 7" data-date="2026-11-23" loading="lazy">
-          <img src="./img/sports/1U9A0757.JPG" alt="Sports event photo 8" data-date="2026-11-23" loading="lazy">
+          <img src="./img/sports/IMG_5450.JPG" alt="Sports event photo 1" loading="lazy">
+          <img src="./img/sports/1U9A8274.JPG" alt="Sports event photo 2" loading="lazy">
+          <img src="./img/sports/1U9A8312.JPG" alt="Sports event photo 3" loading="lazy">
+          <img src="./img/sports/1U9A9073.JPG" alt="Sports event photo 4" loading="lazy">
+          <img src="./img/sports/1U9A9131.JPG" alt="Sports event photo 5" loading="lazy">
+          <img src="./img/sports/1U9A0666.JPG" alt="Sports event photo 6" loading="lazy">
+          <img src="./img/sports/1U9A0713.JPG" alt="Sports event photo 7" loading="lazy">
+          <img src="./img/sports/1U9A0757.JPG" alt="Sports event photo 8" loading="lazy">
         </div>
       </div>
     </section>
