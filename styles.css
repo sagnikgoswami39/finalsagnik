@@ -835,35 +835,6 @@ h4 {
   text-decoration: underline;
 }
 
-.socials {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 1.05rem;
-}
-
-.socials a {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font-family: var(--font-head);
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--ink);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.socials a:hover {
-  transform: scale(1.04);
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
-  text-decoration: none;
-}
-
 .copyright {
   margin-top: 2.5rem;
   padding-top: 1.45rem;
