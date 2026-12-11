@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect — College Digital Photo Library by NexDevs</title>
+  <meta name="description" content="Campus Connect is our college's digital photo library by Team NexDevs — browse cultural, technical, and sports event memories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top Navbar: desktop pe pill bar, mobile pe hamburger menu -->
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+        <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="./index.html" aria-current="page">Home</a></li>
+        <li><a href="./gallery.html">Events</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile dropdown links (JS se toggle hota hai) -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./gallery.html">Events</a>
+      <a href="./about.html">About</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Home Page Intro Heading -->
+    <section class="intro-editorial" aria-labelledby="introHeading">
+      <p class="intro-eyebrow">CAMPUS CONNECT</p>
+      <div class="intro-row">
+        <h1 id="introHeading" class="intro-heading">Unified place to view and share memories.</h1>
+      </div>
+      <hr class="intro-divider" aria-hidden="true">
+    </section>
+
+    <!-- Home ke 4 main cards — click karne pe seedha gallery.html ke sahi tab pe le jate hain -->
+    <section class="works" aria-label="Event categories">
+      <div class="works__row" id="works-row">
+        <!-- 1. Recent Events: saari categories ka combined gallery kholta hai -->
+        <a class="card" href="./gallery.html?category=all" aria-label="Recent Events, All Divisions, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/Aakrithi_5.0.heic" alt="Recent Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Recent Events</h3>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. Tech Events: sirf Technical tab kholta hai -->
+        <a class="card" href="./gallery.html?category=technical" aria-label="Tech Events, Hackathons &amp; Robotics, 2026">
+          <div class="card__layer card__thumb">
+            <img src="https://techkriti.org/hackathons/ai-kaushal-art.jpg" alt="Tech Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Tech Events</h3>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Cultural Events: sirf Cultural tab kholta hai -->
+        <a class="card" href="./gallery.html?category=cultural" aria-label="Cultural Events, Fests &amp; Pro-Nite, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/Infinito_5.0.heic" alt="Cultural Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Cultural Events</h3>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Sports Events: sirf Sports tab kholta hai -->
+        <a class="card" href="./gallery.html?category=sports" aria-label="Sports Events, Athletics &amp; Varsity, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/Athlon'26.webp" alt="Sports Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Sports Events</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sabhi pages ka common Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+          <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
+        </a>
+        <p class="footer-desc">The digital photo library of our college — crafted like a tactile campus scrapbook for modern student memories.</p>
+        <div class="socials">
+          <a href="./about.html" aria-label="Campus Connect on Instagram">IG</a>
+          <a href="./about.html" aria-label="Campus Connect on LinkedIn">IN</a>
+          <a href="./about.html" aria-label="Campus Connect on YouTube">YT</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./gallery.html">Events</a></li>
+          <li><a href="./about.html">About NexDevs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="./gallery.html?category=cultural">Cultural</a></li>
+          <li><a href="./gallery.html?category=technical">Technical</a></li>
+          <li><a href="./gallery.html?category=sports">Sports</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

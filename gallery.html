@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Campus Connect by NexDevs</title>
+  <meta name="description" content="Browse all Campus Connect events in tile format, sorted by event type and time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top Navbar: desktop pill navigation + mobile drawer -->
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+        <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./gallery.html" aria-current="page">Events</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="./index.html">Home</a>
+      <a href="./gallery.html" aria-current="page">Events</a>
+      <a href="./about.html">About</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container events-page" aria-labelledby="eventsHeading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">ARCHIVE // ALL DIVISIONS</span>
+          <h1 id="eventsHeading" class="events-heading">Events</h1>
+        </div>
+        <div class="gallery-head-actions">
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar: All/Cultural/Technical/Sports tabs aur Newest/Oldest sort -->
+      <div class="toolbar events-sort-bar" aria-label="Sort events">
+        <div class="sort-group">
+          <span class="sort-label">Event Type</span>
+          <div class="chips" role="group" aria-label="Filter events by type">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
+            <button class="chip" type="button" data-filter="technical" aria-pressed="false">Technical</button>
+            <button class="chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
+          </div>
+        </div>
+
+        <div class="sort-group sort-time-group">
+          <label class="sort-label" for="sortTime">Sort by Time</label>
+          <select id="sortTime" class="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Photo Grid: yahan 3 HTML sections mein photos manually add karte hain; JS inhe cards mein convert karke filter/sort karta hai -->
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite">
+        <!-- 1. Cultural Photos (optional attributes: data-title="Event Name" data-date="YYYY-MM-DD") -->
+        <div class="gallery-category" data-category="cultural">
+          <img src="./img/cultural/1U9A4358.JPG" alt="Cultural event photo 1" data-date="2026-09-17" loading="lazy">
+          <img src="./img/cultural/1U9A4400.JPG" alt="Cultural event photo 2" data-date="2026-09-17" loading="lazy">
+          <img src="./img/cultural/1U9A4639.JPG" alt="Cultural event photo 3" data-date="2026-09-18" loading="lazy">
+          <img src="./img/cultural/1U9A4725.JPG" alt="Cultural event photo 4" data-date="2026-09-18" loading="lazy">
+          <img src="./img/cultural/1U9A4737.JPG" alt="Cultural event photo 5" data-date="2026-09-18" loading="lazy">
+          <img src="./img/cultural/1U9A4745.JPG" alt="Cultural event photo 6" data-date="2026-09-18" loading="lazy">
+          <img src="./img/cultural/1U9A4751.JPG" alt="Cultural event photo 7" data-date="2026-09-18" loading="lazy">
+        </div>
+
+        <!-- 2. Technical Photos -->
+        <div class="gallery-category" data-category="technical">
+          <img src="./img/technical/1U9A1701.JPG" alt="Technical event photo 1" data-date="2026-12-08" loading="lazy">
+          <img src="./img/technical/1U9A1720.JPG" alt="Technical event photo 2" data-date="2026-12-08" loading="lazy">
+          <img src="./img/technical/1U9A1873.JPG" alt="Technical event photo 3" data-date="2026-12-08" loading="lazy">
+          <img src="./img/technical/1U9A2458.JPG" alt="Technical event photo 4" data-date="2026-12-09" loading="lazy">
+          <img src="./img/technical/1U9A2509.JPG" alt="Technical event photo 5" data-date="2026-12-09" loading="lazy">
+        </div>
+
+        <!-- 3. Sports Photos -->
+        <div class="gallery-category" data-category="sports">
+          <img src="./img/sports/IMG_5450.JPG" alt="Sports event photo 1" data-date="2023-08-05" loading="lazy">
+          <img src="./img/sports/1U9A8274.JPG" alt="Sports event photo 2" data-date="2026-09-27" loading="lazy">
+          <img src="./img/sports/1U9A8312.JPG" alt="Sports event photo 3" data-date="2026-09-27" loading="lazy">
+          <img src="./img/sports/1U9A9073.JPG" alt="Sports event photo 4" data-date="2026-09-28" loading="lazy">
+          <img src="./img/sports/1U9A9131.JPG" alt="Sports event photo 5" data-date="2026-09-28" loading="lazy">
+          <img src="./img/sports/1U9A0666.JPG" alt="Sports event photo 6" data-date="2026-11-23" loading="lazy">
+          <img src="./img/sports/1U9A0713.JPG" alt="Sports event photo 7" data-date="2026-11-23" loading="lazy">
+          <img src="./img/sports/1U9A0757.JPG" alt="Sports event photo 8" data-date="2026-11-23" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+          <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
+        </a>
+        <p class="footer-desc">The digital photo library of our college — crafted like a tactile campus scrapbook for modern student memories.</p>
+        <div class="socials">
+          <a href="./about.html" aria-label="Campus Connect on Instagram">IG</a>
+          <a href="./about.html" aria-label="Campus Connect on LinkedIn">IN</a>
+          <a href="./about.html" aria-label="Campus Connect on YouTube">YT</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./gallery.html">Events</a></li>
+          <li><a href="./about.html">About NexDevs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="./gallery.html?category=cultural">Cultural</a></li>
+          <li><a href="./gallery.html?category=technical">Technical</a></li>
+          <li><a href="./gallery.html?category=sports">Sports</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal: kisi bhi photo pe click karne se bada preview khulta hai -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCaption">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
+    <figure class="lb-frame">
+      <div class="lb-topbar">
+        <span class="lb-tag" id="lbTag">ARCHIVE</span>
+        <span class="lb-counter" id="lbCounter">00 / 00</span>
+      </div>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">&rarr;</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
